@@ -21,8 +21,12 @@
       </button>
     </div>
     <div class="mb-4">
-      <label for="phone" class="block text-sm font-medium text-gray-700">Número de Telefone (ex.: +5511987654321)</label>
-      <input type="text" id="phone" class="mt-1 p-2 w-full border rounded-md" placeholder="+5511987654321">
+      <label for="phone1" class="block text-sm font-medium text-gray-700">Número de Telefone 1 (ex.: +5511987654321)</label>
+      <input type="text" id="phone1" class="mt-1 p-2 w-full border rounded-md" placeholder="+5511987654321">
+    </div>
+    <div class="mb-4">
+      <label for="phone2" class="block text-sm font-medium text-gray-700">Número de Telefone 2 (ex.: +5511987654321)</label>
+      <input type="text" id="phone2" class="mt-1 p-2 w-full border rounded-md" placeholder="+5511987654321">
     </div>
     <div class="mb-4">
       <label for="product" class="block text-sm font-medium text-gray-700">Nome do Produto</label>
@@ -52,19 +56,24 @@
         <button type="button" class="emoji-btn ml-2 p-2 bg-gray-200 rounded-md" data-input="quantity">😊</button>
       </div>
     </div>
-    <button onclick="generateLink()" class="w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600">Gerar Link</button>
+    <button onclick="generateLink()" class="w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600">Gerar Links</button>
     <div id="result" class="mt-4 hidden">
-      <label class="block text-sm font-medium text-gray-700">Link Gerado</label>
-      <div class="mt-1">
-        <input type="text" id="link" class="p-2 w-full border rounded-md" readonly>
+      <label class="block text-sm font-medium text-gray-700">Link Gerado para Número 1</label>
+      <div class="flex items-center mt-1">
+        <input type="text" id="link1" class="p-2 w-full border rounded-md" readonly>
+        <button onclick="copyLink('link1')" class="ml-2 p-2 bg-green-500 text-white rounded-md hover:bg-green-600">Copiar</button>
+      </div>
+      <label class="block text-sm font-medium text-gray-700 mt-2">Link Gerado para Número 2</label>
+      <div class="flex items-center mt-1">
+        <input type="text" id="link2" class="p-2 w-full border rounded-md" readonly>
+        <button onclick="copyLink('link2')" class="ml-2 p-2 bg-green-500 text-white rounded-md hover:bg-green-600">Copiar</button>
       </div>
       <label class="block text-sm font-medium text-gray-700 mt-2">Texto com Emojis para Copiar</label>
       <div class="flex items-start mt-1">
         <textarea id="emoji-text" class="p-2 w-full border rounded-md emoji-text" rows="4"></textarea>
         <button type="button" class="emoji-btn ml-2 p-2 bg-gray-200 rounded-md" data-input="emoji-text">😊</button>
+        <button onclick="copyEmojiText()" class="ml-2 p-2 bg-purple-500 text-white rounded-md hover:bg-purple-600">Copiar</button>
       </div>
-      <button onclick="copyLink()" class="mt-2 w-full bg-green-500 text-white p-2 rounded-md hover:bg-green-600">Copiar Link</button>
-      <button onclick="copyEmojiText()" class="mt-2 w-full bg-purple-500 text-white p-2 rounded-md hover:bg-purple-600">Copiar Texto com Emojis</button>
     </div>
     <div id="emoji-picker-container" class="hidden absolute z-10"></div>
     <footer class="mt-6 text-center text-sm text-gray-500">

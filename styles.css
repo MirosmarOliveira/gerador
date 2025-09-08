@@ -1,6 +1,8 @@
-.dark-mode {
-  background-color: #1f2937;
-  color: #f9fafb;
+body {
+  background-color: #f3f4f6; /* bg-gray-100 */
+}
+body.dark-mode {
+  background-color: #111827; /* bg-gray-900 */
 }
 .dark-mode .bg-white {
   background-color: #374151;
@@ -41,6 +43,10 @@
 }
 .dark-mode input::placeholder, .dark-mode textarea::placeholder {
   color: #9ca3af;
+}
+.dark-mode input[readonly], .dark-mode textarea[readonly] {
+  background-color: #374151;
+  color: #d1d5db;
 }
 .emoji-btn {
   transition: background-color 0.2s;
