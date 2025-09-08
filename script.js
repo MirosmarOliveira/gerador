@@ -110,6 +110,7 @@ function generateLink() {
   const product = document.getElementById('product').value.trim();
   const reference = document.getElementById('reference').value.trim();
   const price = document.getElementById('price').value.trim();
+  const sizes = document.getElementById('sizes').value.trim() || 'consulte a vendedora';
   const quantity = document.getElementById('quantity').value.trim();
   const resultDiv = document.getElementById('result');
   const linkInput1 = document.getElementById('link1');
@@ -133,12 +134,12 @@ function generateLink() {
     return text.replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '');
   }
 
-  // Texto com emojis para exibição
-  const messageWithEmojis = `${product}\nRef: ${reference}\nPor: ${price}\nPacote com ${quantity} Unidades!`;
-  emojiTextInput.value = messageWithEmojis;
+  // Texto com emojis para exibição (sem o produto, rótulos em negrito)
+  const messageWithEmojis = `<span class="bold-label">Referência:</span> ${reference}\n<span class="bold-label">Valor Unitário:</span> ${price}\n<span class="bold-label">Tamanhos:</span> ${sizes}\n<span class="bold-label">Quantidade de Peças no Pacote:</span> ${quantity}`;
+  emojiTextInput.innerHTML = messageWithEmojis;
 
-  // Texto sem emojis para os links
-  const messageWithoutEmojis = `${removeEmojis(product)}\nRef: ${removeEmojis(reference)}\nPor: ${removeEmojis(price)}\nPacote com ${removeEmojis(quantity)} Unidades!`;
+  // Texto sem emojis para os links (inclui o produto)
+  const messageWithoutEmojis = `${removeEmojis(product)}\nReferência: ${removeEmojis(reference)}\nValor Unitário: ${removeEmojis(price)}\nTamanhos: ${removeEmojis(sizes)}\nQuantidade de Peças no Pacote: ${removeEmojis(quantity)}`;
   const encodedMessage = encodeURIComponent(messageWithoutEmojis);
 
   // Gerar links para cada número, se fornecido
@@ -168,8 +169,59 @@ function copyLink(linkId) {
 }
 
 function copyEmojiText() {
-  const emojiTextInput = document.getElementById('emoji-text');
-  emojiTextInput.select();
-  document.execCommand('copy');
-  alert('Texto com emojis copiado para a área de transferência!');
+  const reference = document.getElementById('reference').value.trim();
+  const price = document.getElementById('price').value.trim();
+  const sizes = document.getElementById('sizes').value.trim() || 'consulte a vendedora';
+  const quantity = document.getElementById('quantity').value.trim();
+  // Criar o texto simples diretamente, sem formatação
+  const plainText = `Referência: ${reference}\nValor Unitário: ${price}\nTamanhos: ${sizes}\nQuantidade de Peças no Pacote: ${quantity}`;
+  
+  console.log('Texto a ser copiado:', plainText); // Log para depuração
+
+  // Tentar usar a API Clipboard para copiar texto simples
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(plainText).then(() => {
+      console.log('Texto copiado com sucesso via Clipboard API');
+      alert('Texto copiado para a área de transferência!');
+    }).catch(err => {
+      console.error('Erro ao copiar com Clipboard API:', err);
+      // Fallback para o método anterior
+      const tempInput = document.createElement('textarea');
+      tempInput.value = plainText;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      tempInput.style.fontSize = '16px';
+      tempInput.style.fontWeight = 'normal';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        console.log('Texto copiado com sucesso via execCommand');
+        alert('Texto copiado para a área de transferência!');
+      } catch (err) {
+        console.error('Erro ao copiar com execCommand:', err);
+        alert('Erro ao copiar o texto. Por favor, copie manualmente.');
+      }
+      document.body.removeChild(tempInput);
+    });
+  } else {
+    // Fallback para navegadores sem suporte à Clipboard API
+    const tempInput = document.createElement('textarea');
+    tempInput.value = plainText;
+    tempInput.style.position = 'fixed';
+    tempInput.style.opacity = '0';
+    tempInput.style.fontSize = '16px';
+    tempInput.style.fontWeight = 'normal';
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    try {
+      document.execCommand('copy');
+      console.log('Texto copiado com sucesso via execCommand');
+      alert('Texto copiado para a área de transferência!');
+    } catch (err) {
+      console.error('Erro ao copiar com execCommand:', err);
+      alert('Erro ao copiar o texto. Por favor, copie manualmente.');
+    }
+    document.body.removeChild(tempInput);
+  }
 }
