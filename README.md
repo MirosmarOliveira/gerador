@@ -2,6 +2,10 @@
 
 Aplicação web simples para montar mensagens de produtos e gerar links de conversa no WhatsApp para até dois números de telefone.
 
+## Demonstração
+
+Acesse o site publicado: [Gerador de Links para WhatsApp](https://wpplink.vertenteimpulso.com.br/).
+
 ## Funcionalidades
 
 - Gera links `wa.me` com uma mensagem preenchida com os dados do produto.
